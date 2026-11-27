@@ -1,3 +1,4 @@
+import { SEO } from '@/components/layout/SEO';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -12,6 +13,7 @@ export default function NotFoundPage() {
 
   return (
     <div className="min-h-screen bg-brand-black flex items-center justify-center px-6 relative overflow-hidden">
+      <SEO title="Page not found" description="This page could not be found." noIndex disableAutoHreflang />
       {/* Background Atmosphere */}
       <div className="absolute inset-0 z-0">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-blue/10 blur-[120px] rounded-full" />

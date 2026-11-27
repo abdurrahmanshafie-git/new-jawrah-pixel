@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { serviceLandingPages } from '../src/data/serviceLandingPages.ts';
 
 const SITE_URL = 'https://www.jawrahpixel.com';
 const FORBIDDEN_HOST_PATTERN = /(?:localhost|127\.0\.0\.1|\.vercel\.app|\.netlify\.app)/i;
@@ -165,16 +166,13 @@ for (const project of caseRecords) {
   if (project.region === 'global') projectPages.push(`/case-studies/${project.slug}`);
 }
 
-generateSitemapFile('sitemap-pages.xml', [...corePages, ...regionalCorePages, ...regions.flatMap((region) => ['/privacy-policy', '/terms-and-conditions', '/refund-policy'].map((slug) => `/${region}${slug}`))]);
-generateSitemapFile('sitemap-services.xml', [
-  '/services', '/lk/services', '/pk/services', '/int/services', '/uk/services',
-  ...regionalPaths.flatMap((region) => regionalServiceSlugs.map((slug) => `${region}/${slug}`)),
-  ...targetedSeoPages,
-]);
-generateSitemapFile('sitemap-pricing.xml', ['/pricing', ...regions.map((region) => `/${region}/pricing`)]);
-generateSitemapFile('sitemap-projects.xml', projectPages);
-generateSitemapFile('sitemap-blog.xml', blogPages);
-generateSitemapFile('sitemap-locations.xml', regions.map((region) => `/${region}`));
+const canonicalServices = serviceLandingPages.map(page => page.route);
+generateSitemapFile('sitemap-pages.xml', ['/', ...regions.flatMap(region => [`/${region}`, ...regionalCoreSlugs.map(slug => `/${region}/${slug}`), `/${region}/services`, `/${region}/pricing`])]);
+generateSitemapFile('sitemap-services.xml', canonicalServices);
+generateSitemapFile('sitemap-pricing.xml', regions.map(region => `/${region}/pricing`));
+generateSitemapFile('sitemap-projects.xml', projectPages.filter(url => /^\/(lk|pk|int|uk)\//.test(url)));
+generateSitemapFile('sitemap-blog.xml', blogPages.filter(url => /^\/(lk|pk|int|uk)\//.test(url)));
+generateSitemapFile('sitemap-locations.xml', regions.map(region => `/${region}`));
 const projectSlugByAssetFolder = {
   'aero-vista': 'aerovista',
   'amirah jewellers': 'amirah-jewellery',

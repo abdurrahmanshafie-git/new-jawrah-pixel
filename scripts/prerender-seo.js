@@ -6,6 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { serviceLandingPages } from '../src/data/serviceLandingPages.ts';
 
 const dist = path.resolve('dist');
 const file = path.join(dist, 'index.html');
@@ -93,7 +94,7 @@ function render(pathname, page, region) {
       ['From portfolio to your own brief', 'A portfolio is a starting point for discussing possibilities, not a promise that every project needs the same technology or visual style. When considering a new website, bring information about your audience, existing content, important integrations and business goals. Use those requirements to evaluate the kind of experience that would best serve your customers.']
     ]
   };
-  const sections = (editorial[pathname.split('/').filter(Boolean).at(-1)] || editorial['']).map(([name, body]) => '<section><h2>' + esc(name) + '</h2><p>' + esc(body) + '</p></section>').join('');
+  const sections = page.sections ? page.sections.map(section => '<section><h2>' + esc(section.title) + '</h2>' + section.paragraphs.map(text => '<p>' + esc(text) + '</p>').join('') + '</section>').join('') : (editorial[pathname.split('/').filter(Boolean).at(-1)] || editorial['']).map(([name, body]) => '<section><h2>' + esc(name) + '</h2><p>' + esc(body) + '</p></section>').join('');
   const content = '<main id="seo-pre-rendered-content" style="max-width:1100px;margin:0 auto;padding:8rem 1.5rem;color:inherit;font:16px/1.7 system-ui,sans-serif"><h1>' + esc(heading) + '</h1><p>' + esc(page.intro) + '</p><p>' + esc(description) + '</p>' + sections + '<nav aria-label="Explore Jawrah Pixel">' + nav + '</nav></main>';
   let html = original;
   html = setTag(html, /<title>[\s\S]*?<\/title>/, '<title>' + esc(title) + '</title>');
@@ -127,4 +128,10 @@ for (const region of Object.keys(regions)) {
     fs.writeFileSync(path.join(dist, region, slug + '.html'), render('/' + region + '/' + slug, page, region));
   }
 }
-console.log('Generated build-time SEO HTML for public marketing routes.');
+for (const service of serviceLandingPages) {
+  const target = path.join(dist, service.route.slice(1) + '.html');
+  fs.mkdirSync(path.dirname(target), {recursive:true});
+  const page = {heading:service.h1,title:service.title,description:service.description,intro:service.description,sections:service.sections,links:[`/${service.region}/services`,`/${service.region}/case-studies`,`/${service.region}/contact`]};
+  fs.writeFileSync(target, render(service.route, page, null));
+}
+console.log('Generated build-time SEO HTML for public marketing routes and '+serviceLandingPages.length+' canonical service pages.');

@@ -4,7 +4,7 @@ import { SEO } from '@/components/layout/SEO';
 import { FAQSection } from '@/components/seo/FAQSection';
 import { Button } from '@/components/ui/Button';
 import { Reveal, StaggerContainer, StaggerItem } from '@/components/ui/Reveal';
-import { getServiceLandingPage } from '@/data/serviceLandingPages';
+import { getServiceLandingPage, serviceLandingPages } from '@/data/serviceLandingPages';
 import { useRegion } from '@/hooks/useRegion';
 import { toAbsoluteUrl } from '@/lib/env';
 import { buildBreadcrumbSchema, buildServiceSchema } from '@/lib/seo/schema';
@@ -23,71 +23,11 @@ export default function ServiceLandingPage() {
 
   const canonical = toAbsoluteUrl(page.route);
   const relatedCasePath = page.relatedCaseSlug ? p(`/case-studies/${page.relatedCaseSlug}`) : p('/case-studies');
-  const serviceAlternates = (() => {
-    const serviceAliasSlugs = [
-      'web-development',
-      'ecommerce-development',
-      'ui-ux-design',
-      'branding',
-      'seo',
-      'mobile-app-development',
-      'digital-marketing',
-      'ai-solutions',
-    ];
-
-    if (serviceAliasSlugs.includes(page.slug)) {
-      return [
-        { hrefLang: 'en-LK', href: toAbsoluteUrl(`/lk/${page.slug}`) },
-        { hrefLang: 'en-PK', href: toAbsoluteUrl(`/pk/${page.slug}`) },
-        { hrefLang: 'en', href: toAbsoluteUrl(`/int/${page.slug}`) },
-        { hrefLang: 'x-default', href: toAbsoluteUrl(`/int/${page.slug}`) },
-      ];
-    }
-
-    if (['web-development-sri-lanka', 'web-development-pakistan', 'web-development-agency'].includes(page.slug)) {
-      return [
-        { hrefLang: 'en-LK', href: toAbsoluteUrl('/lk/web-development-sri-lanka') },
-        { hrefLang: 'en-PK', href: toAbsoluteUrl('/pk/web-development-pakistan') },
-        { hrefLang: 'en', href: toAbsoluteUrl('/int/web-development-agency') },
-        { hrefLang: 'x-default', href: toAbsoluteUrl('/int/web-development-agency') },
-      ];
-    }
-
-    if (page.slug.includes('web-design')) {
-      return [
-        { hrefLang: 'en-LK', href: toAbsoluteUrl('/lk/services/web-design-sri-lanka') },
-        { hrefLang: 'en-PK', href: toAbsoluteUrl('/pk/services/web-design-pakistan') },
-        { hrefLang: 'en', href: toAbsoluteUrl('/int/services/international-digital-services') },
-        { hrefLang: 'x-default', href: toAbsoluteUrl('/int/services/international-digital-services') },
-      ];
-    }
-
-    if (page.slug.includes('ecommerce')) {
-      return [
-        { hrefLang: 'en-LK', href: toAbsoluteUrl('/lk/ecommerce-development-sri-lanka') },
-        { hrefLang: 'en-PK', href: toAbsoluteUrl('/pk/ecommerce-development-pakistan') },
-        { hrefLang: 'en', href: toAbsoluteUrl('/int/web-development-agency') },
-        { hrefLang: 'x-default', href: toAbsoluteUrl('/int/web-development-agency') },
-      ];
-    }
-
-    if (page.slug === 'international-digital-services' || page.slug === 'custom-software-development') {
-      return [
-        { hrefLang: 'en', href: canonical },
-        { hrefLang: 'x-default', href: canonical },
-      ];
-    }
-
-    return page.region === 'int'
-      ? [
-          { hrefLang: 'en', href: canonical },
-          { hrefLang: 'x-default', href: canonical },
-        ]
-      : [
-          { hrefLang: page.region === 'lk' ? 'en-LK' : 'en-PK', href: canonical },
-          { hrefLang: 'x-default', href: canonical },
-        ];
-  })();
+  const languages = {lk:'en-LK',pk:'en-PK',int:'en',uk:'en-GB'} as const;
+  const equivalentPages = serviceLandingPages.filter(item => item.slug === page.slug);
+  const serviceAlternates = equivalentPages.map(item => ({hrefLang:languages[item.region],href:toAbsoluteUrl(item.route)}));
+  const international = equivalentPages.find(item => item.region === 'int');
+  if (international) serviceAlternates.push({hrefLang:'x-default' as any,href:toAbsoluteUrl(international.route)});
   const schema = [
     buildServiceSchema({
       name: page.serviceName,

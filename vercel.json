@@ -49,6 +49,56 @@
       ],
       "destination": "https://www.jawrahpixel.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/web-development",
+      "destination": "/:region/web-development",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/software-development",
+      "destination": "/:region/software-development",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/ecommerce-development",
+      "destination": "/:region/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/ui-ux-design",
+      "destination": "/:region/ui-ux-design",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/branding",
+      "destination": "/:region/branding",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/seo",
+      "destination": "/:region/seo",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/mobile-app-development",
+      "destination": "/:region/mobile-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/digital-marketing",
+      "destination": "/:region/digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/ai-solutions",
+      "destination": "/:region/ai-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/:region(lk|pk|int|uk)/services/ui-ux",
+      "destination": "/:region/ui-ux-design",
+      "permanent": true
     }
   ]
 }

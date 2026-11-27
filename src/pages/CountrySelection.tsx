@@ -65,7 +65,7 @@ export default function CountrySelection() {
                 title="Jawrah Pixel | Official Website – Web Design & Digital Agency"
         description="Jawrah Pixel is a Sri Lankan digital agency offering web design, ecommerce development, SEO and custom software for businesses in Sri Lanka and worldwide. Explore our official website."
         canonicalUrl="https://www.jawrahpixel.com/"
-        disableAutoHreflang
+        alternates={[{hrefLang:'en-LK',href:'https://www.jawrahpixel.com/lk'},{hrefLang:'en-PK',href:'https://www.jawrahpixel.com/pk'},{hrefLang:'en-GB',href:'https://www.jawrahpixel.com/uk'},{hrefLang:'en',href:'https://www.jawrahpixel.com/int'},{hrefLang:'x-default',href:'https://www.jawrahpixel.com/'}]}
         keywords={['Jawrah Pixel', 'web design agency', 'digital agency Sri Lanka', 'digital agency Pakistan', 'international digital agency']}
       />
 

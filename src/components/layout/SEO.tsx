@@ -69,6 +69,7 @@ function buildAutoAlternates(pathname: string): SeoAlternate[] {
   return [
     { hrefLang: 'en-LK', href: `${appEnv.siteUrl}/lk${suffix}` },
     { hrefLang: 'en-PK', href: `${appEnv.siteUrl}/pk${suffix}` },
+    { hrefLang: 'en-GB', href: `${appEnv.siteUrl}/uk${suffix}` },
     { hrefLang: 'en', href: `${appEnv.siteUrl}/int${suffix}` },
     { hrefLang: 'x-default', href: suffix ? `${appEnv.siteUrl}/int${suffix}` : `${appEnv.siteUrl}/` },
   ];
@@ -119,9 +120,7 @@ export function SEO({
       buildWebsiteSchema(),
     ];
 
-    if (activeRegion) {
-      graph.push(buildLocalBusinessSchema(activeRegion));
-    }
+    // Regional service coverage does not establish a physical office.
 
     graph.push(...normalizeSchemaData(schemaType, schemaData));
 
