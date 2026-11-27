@@ -6,6 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { blogEntries, projectEntries } from './seo-content.js';
 import { serviceLandingPages } from '../src/data/serviceLandingPages.ts';
 
 const dist = path.resolve('dist');
@@ -94,7 +95,7 @@ function render(pathname, page, region) {
       ['From portfolio to your own brief', 'A portfolio is a starting point for discussing possibilities, not a promise that every project needs the same technology or visual style. When considering a new website, bring information about your audience, existing content, important integrations and business goals. Use those requirements to evaluate the kind of experience that would best serve your customers.']
     ]
   };
-  const sections = page.sections ? page.sections.map(section => '<section><h2>' + esc(section.title) + '</h2>' + section.paragraphs.map(text => '<p>' + esc(text) + '</p>').join('') + '</section>').join('') : (editorial[pathname.split('/').filter(Boolean).at(-1)] || editorial['']).map(([name, body]) => '<section><h2>' + esc(name) + '</h2><p>' + esc(body) + '</p></section>').join('');
+  const sections = page.articleHtml || (page.sections ? page.sections.map(section => '<section><h2>' + esc(section.title) + '</h2>' + section.paragraphs.map(text => '<p>' + esc(text) + '</p>').join('') + '</section>').join('') : (editorial[pathname.split('/').filter(Boolean).at(-1)] || editorial['']).map(([name, body]) => '<section><h2>' + esc(name) + '</h2><p>' + esc(body) + '</p></section>').join(''));
   const content = '<main id="seo-pre-rendered-content" style="max-width:1100px;margin:0 auto;padding:8rem 1.5rem;color:inherit;font:16px/1.7 system-ui,sans-serif"><h1>' + esc(heading) + '</h1><p>' + esc(page.intro) + '</p><p>' + esc(description) + '</p>' + sections + '<nav aria-label="Explore Jawrah Pixel">' + nav + '</nav></main>';
   let html = original;
   html = setTag(html, /<title>[\s\S]*?<\/title>/, '<title>' + esc(title) + '</title>');
@@ -107,6 +108,10 @@ function render(pathname, page, region) {
   html = setTag(html, /<meta name="twitter:description"[^>]*>/, '<meta name="twitter:description" content="' + esc(description) + '" />');
   html = html.replace(/(<div id="root">)/, '$1\n' + content);
   html = html.replace('</head>', '<noscript><style>#initial-splash{display:none!important}</style></noscript>\n</head>');
+  if (page.schema) {
+    const graph = {'@context':'https://schema.org','@graph':page.schema};
+    html = html.replace('</head>', '<script id="seo-structured-schema" type="application/ld+json">'+JSON.stringify(graph).replace(/</g,'\\u003c')+'</script>\n</head>');
+  }
   if (!pathname) {
     const graph = {'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':origin+'/#organization',name:'Jawrah Pixel',alternateName:['JawrahPixel','Jawrah'],url:origin+'/',logo:origin+'/assets/optimized/logo-icon.png'},{'@type':'WebSite','@id':origin+'/#website',name:'Jawrah Pixel',alternateName:['JawrahPixel','Jawrah'],url:origin+'/',publisher:{'@id':origin+'/#organization'}}]};
     html = html.replace('</head>', '<script id="seo-structured-schema" type="application/ld+json">'+JSON.stringify(graph)+'</script>\n</head>');
@@ -135,3 +140,20 @@ for (const service of serviceLandingPages) {
   fs.writeFileSync(target, render(service.route, page, null));
 }
 console.log('Generated build-time SEO HTML for public marketing routes and '+serviceLandingPages.length+' canonical service pages.');
+
+function writeSnapshot(route,page) {
+  const target=path.join(dist,route.slice(1)+'.html');
+  fs.mkdirSync(path.dirname(target),{recursive:true});
+  fs.writeFileSync(target,render(route,page,null));
+}
+for (const {post,region} of blogEntries) {
+  const route=`/${region}/blog/${post.slug}`;
+  // Repository-authored article content only; never inject user or database HTML into build output.
+  const body=String(post.content||'').replace(/<\/?(?:script|iframe|object|embed)\b[^>]*>/gi,'').replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*')/gi,'');
+  writeSnapshot(route,{heading:post.title,title:post.meta_title||post.title,description:post.meta_description||post.excerpt,intro:post.excerpt,articleHtml:body,links:[`/${region}/blog`,`/${region}/services`,`/${region}/contact`],schema:[{'@type':'BlogPosting',headline:post.title,description:post.excerpt,datePublished:post.published_at,author:{'@type':'Person',name:post.author_name},publisher:{'@id':origin+'/#organization'},mainEntityOfPage:origin+route}]});
+}
+for (const {project,region} of projectEntries) {
+  const route=`/${region}/case-studies/${project.slug}`;
+  writeSnapshot(route,{heading:project.title,title:project.title+' | Jawrah Pixel',description:project.metaDesc||project.overview,intro:project.overview,sections:[{title:'Project goals',paragraphs:project.goals||[]},{title:'Challenges',paragraphs:project.challenges||[]},{title:'Solutions',paragraphs:project.solutions||[]},{title:'Technology',paragraphs:project.technologies||[]}],links:[`/${region}/case-studies`,`/${region}/services`,`/${region}/contact`],schema:[{'@type':'CreativeWork',name:project.title,description:project.overview,creator:{'@id':origin+'/#organization'},mainEntityOfPage:origin+route}]});
+}
+console.log('Generated '+blogEntries.length+' article and '+projectEntries.length+' portfolio snapshots.');

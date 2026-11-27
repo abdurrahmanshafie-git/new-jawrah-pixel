@@ -7,7 +7,7 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "predev": "node scripts/optimize-images.js",
     "prebuild": "node scripts/optimize-images.js && tsx scripts/generate-sitemap.js",
-    "build": "vite build && tsx scripts/prerender-seo.js",
+    "build": "vite build && tsx scripts/prerender-seo.js && tsx scripts/check-seo.js",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

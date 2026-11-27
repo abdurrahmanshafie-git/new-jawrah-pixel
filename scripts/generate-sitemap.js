@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { blogEntries, projectEntries } from './seo-content.js';
 import { serviceLandingPages } from '../src/data/serviceLandingPages.ts';
 
 const SITE_URL = 'https://www.jawrahpixel.com';
@@ -170,8 +171,8 @@ const canonicalServices = serviceLandingPages.map(page => page.route);
 generateSitemapFile('sitemap-pages.xml', ['/', ...regions.flatMap(region => [`/${region}`, ...regionalCoreSlugs.map(slug => `/${region}/${slug}`), `/${region}/services`, `/${region}/pricing`])]);
 generateSitemapFile('sitemap-services.xml', canonicalServices);
 generateSitemapFile('sitemap-pricing.xml', regions.map(region => `/${region}/pricing`));
-generateSitemapFile('sitemap-projects.xml', projectPages.filter(url => /^\/(lk|pk|int|uk)\//.test(url)));
-generateSitemapFile('sitemap-blog.xml', blogPages.filter(url => /^\/(lk|pk|int|uk)\//.test(url)));
+generateSitemapFile('sitemap-projects.xml', [...regions.map(region => `/${region}/case-studies`), ...projectEntries.map(({region,project})=>`/${region}/case-studies/${project.slug}`)]);
+generateSitemapFile('sitemap-blog.xml', [...regions.map(region => `/${region}/blog`), ...blogEntries.map(({region,post})=>`/${region}/blog/${post.slug}`)]);
 generateSitemapFile('sitemap-locations.xml', regions.map(region => `/${region}`));
 const projectSlugByAssetFolder = {
   'aero-vista': 'aerovista',

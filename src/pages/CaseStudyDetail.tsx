@@ -44,7 +44,7 @@ export default function CaseStudyDetail() {
   
   const rawProject = slug ? getCaseStudyDetails(slug) : null;
   const visibleSlugs = cases.map((item) => item.slug);
-  const hasRegionalPrefix = /^\/(lk|pk|int)(?=\/|$)/.test(location.pathname);
+  const hasRegionalPrefix = /^\/(lk|pk|int|uk)(?=\/|$)/.test(location.pathname);
   const project = rawProject && (!hasRegionalPrefix || visibleSlugs.includes(rawProject.slug)) ? rawProject : null;
 
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function CaseStudyDetail() {
   if (!project) {
     return (
       <div className="pt-40 pb-24 min-h-screen theme-bg theme-text-primary text-center flex flex-col items-center justify-center">
-        <SEO title="Project Not Found" description="The requested case study could not be found." />
+        <SEO title="Project Not Found" description="The requested case study could not be found." noIndex disableAutoHreflang />
         <h1 className="text-4xl font-display font-medium uppercase tracking-tight mb-8">Case Study Not Found</h1>
         <Link to={p('/case-studies')}>
           <Button variant="outline">Back to Case Studies</Button>

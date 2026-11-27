@@ -24,6 +24,7 @@ export default function BlogPostDetail() {
   useEffect(() => {
     if (slug) {
       setLoading(true);
+      setPost(null);
       fetchBlogPostBySlug(slug).then(({ data }) => {
         const resolvedPost = data || getFallbackBlogPost(slug);
         if (resolvedPost) {
@@ -47,14 +48,16 @@ export default function BlogPostDetail() {
   }, [slug]);
 
   if (loading) return <div className="pt-40 text-center min-h-screen theme-bg theme-text-muted font-mono uppercase tracking-widest animate-pulse">Analyzing insights...</div>;
-  if (!post) return <div className="pt-40 text-center min-h-screen theme-bg theme-text-primary">Insight not found.</div>;
+  if (!post) return <div className="pt-40 text-center min-h-screen theme-bg theme-text-primary"><SEO title="Insight not found" description="This article is unavailable." noIndex disableAutoHreflang />Insight not found.</div>;
 
   return (
     <div className="theme-bg min-h-screen pt-32 pb-24 theme-text-primary overflow-hidden relative transition-colors duration-300">
       <SEO 
         title={post.meta_title || post.title}
         description={post.meta_description || post.excerpt}
-        canonicalUrl={toAbsoluteUrl(p(`/blog/${post.slug}`))}
+        canonicalUrl={toAbsoluteUrl(`/${['lk','pk','uk','int'].includes(post.region) ? post.region : 'int'}/blog/${post.slug}`)}
+        disableAutoHreflang
+        schemaData={buildArticleSchema({headline:post.title,description:post.meta_description||post.excerpt,image:post.featured_image||'/assets/optimized/logo.webp',datePublished:post.published_at,authorName:post.author_name,url:toAbsoluteUrl(`/${['lk','pk','uk','int'].includes(post.region) ? post.region : 'int'}/blog/${post.slug}`)})}
         ogType="article"
         ogImage={post.featured_image}
         keywords={post.tags}

@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, LineChart, SearchCheck, ShieldCheck, Sparkles } from 'lucide-react';
 import { SEO } from '@/components/layout/SEO';
 import { FAQSection } from '@/components/seo/FAQSection';
@@ -18,7 +18,7 @@ export default function ServiceLandingPage() {
   const page = getServiceLandingPage(serviceSlug, currentRegion);
 
   if (!page) {
-    return <Navigate to={p('/services')} replace />;
+    return <div className="min-h-screen pt-40 text-center theme-bg theme-text-primary"><SEO title="Service not found" description="This service page is unavailable." noIndex disableAutoHreflang /><h1>Service not found</h1><Link to={p("/services")}>Browse our services</Link></div>;
   }
 
   const canonical = toAbsoluteUrl(page.route);
