@@ -19,11 +19,11 @@ const regions = {
 };
 const pages = {
   '': {
-    heading: 'Jawrah Pixel — Web Design & Digital Solutions',
-    title: 'Jawrah Pixel | Web Design & Digital Solutions Sri Lanka',
-    description: 'Jawrah Pixel creates premium websites, ecommerce stores and custom web applications with technical SEO for businesses in Sri Lanka and worldwide.',
+    heading: 'Jawrah Pixel',
+    title: "Jawrah Pixel | Official Website – Web Design & Digital Agency",
+    description: "Jawrah Pixel is a Sri Lankan digital agency offering web design, ecommerce development, SEO and custom software for businesses in Sri Lanka and worldwide. Explore our official website.",
     intro: 'Jawrah Pixel is a digital agency designing and developing business websites, ecommerce storefronts, user experiences and custom software.',
-    links: ['/lk', '/pk', '/int', '/uk', '/lk/services', '/lk/contact']
+    links: ['/lk', '/pk', '/int', '/uk', '/lk/about', '/lk/services', '/lk/case-studies', '/lk/contact']
   },
   about: { heading: 'About Jawrah Pixel', title: 'About Jawrah Pixel | Digital Agency', description: 'Meet Jawrah Pixel, a web design and development agency building websites, ecommerce experiences, and custom software.', intro: 'Learn about our approach to premium digital design, engineering and long-term client partnerships.' },
   services: { heading: 'Web Design, SEO & Digital Services', title: 'Web Design, Ecommerce & SEO Services | Jawrah Pixel', description: 'Explore web design, ecommerce development, UI/UX, technical SEO, and custom software services from Jawrah Pixel.', intro: 'We design and build business websites, ecommerce platforms, custom web applications, and high-performance digital experiences.' },
@@ -106,6 +106,10 @@ function render(pathname, page, region) {
   html = setTag(html, /<meta name="twitter:description"[^>]*>/, '<meta name="twitter:description" content="' + esc(description) + '" />');
   html = html.replace(/(<div id="root">)/, '$1\n' + content);
   html = html.replace('</head>', '<noscript><style>#initial-splash{display:none!important}</style></noscript>\n</head>');
+  if (!pathname) {
+    const graph = {'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':origin+'/#organization',name:'Jawrah Pixel',alternateName:['JawrahPixel','Jawrah'],url:origin+'/',logo:origin+'/assets/optimized/logo-icon.png'},{'@type':'WebSite','@id':origin+'/#website',name:'Jawrah Pixel',alternateName:['JawrahPixel','Jawrah'],url:origin+'/',publisher:{'@id':origin+'/#organization'}}]};
+    html = html.replace('</head>', '<script id="seo-structured-schema" type="application/ld+json">'+JSON.stringify(graph)+'</script>\n</head>');
+  }
   return html;
 }
 // '/' is a country selector; provide meaningful brand and regional links.

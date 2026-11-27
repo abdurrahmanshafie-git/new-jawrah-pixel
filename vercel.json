@@ -37,5 +37,18 @@
       "destination": "/index.html"
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "new-jawrah-pixel.vercel.app"
+        }
+      ],
+      "destination": "https://www.jawrahpixel.com/:path*",
+      "permanent": true
+    }
+  ]
 }

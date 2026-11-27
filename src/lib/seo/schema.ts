@@ -39,7 +39,7 @@ export function buildOrganizationSchema(): JsonLdNode {
     '@id': `${appEnv.siteUrl}/#organization`,
     name: 'Jawrah Pixel',
     legalName: 'Jawrah Pixel',
-    alternateName: ['JawrahPixel', 'jawrahpixel', 'Jawrah'],
+    alternateName: ['JawrahPixel', 'Jawrah'],
     url: appEnv.siteUrl,
     logo: {
       '@type': 'ImageObject',
@@ -97,7 +97,7 @@ export function buildOrganizationSchema(): JsonLdNode {
       'Digital Systems',
     ],
     description:
-      'Jawrah Pixel is a digital agency providing web development, luxury web design, UI/UX design, SEO, ecommerce, branding, AI solutions, custom web applications, and digital products for Sri Lankan and international clients. The primary website is https://www.jawrahpixel.com/; https://jawrahpixel.online/ is also an official Jawrah Pixel website domain.',
+      'Jawrah Pixel is a digital agency providing web development, luxury web design, UI/UX design, SEO, ecommerce, branding, AI solutions, custom web applications, and digital products for Sri Lankan and international clients. The official primary website is https://www.jawrahpixel.com/.',
   };
 }
 
@@ -107,7 +107,7 @@ export function buildWebsiteSchema(): JsonLdNode {
     '@id': `${appEnv.siteUrl}/#website`,
     url: appEnv.siteUrl,
     name: 'Jawrah Pixel',
-    alternateName: ['JawrahPixel'],
+    alternateName: ['JawrahPixel', 'Jawrah'],
     inLanguage: ['en-LK', 'en-PK', 'en'],
     publisher: {
       '@id': `${appEnv.siteUrl}/#organization`,

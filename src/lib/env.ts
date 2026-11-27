@@ -23,7 +23,7 @@ function normalizePublicSiteUrl(value: string) {
   if (/localhost|127\.0\.0\.1|\.vercel\.app|\.netlify\.app/i.test(cleanValue)) {
     return PRODUCTION_SITE_URL;
   }
-  return cleanValue || PRODUCTION_SITE_URL;
+  return PRODUCTION_SITE_URL;
 }
 
 export function toAbsoluteUrl(pathOrUrl: string) {
